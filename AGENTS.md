@@ -28,7 +28,7 @@
 ## 3. 常用指令（在 `D:\Mail\Atwhomail`）
 
 ```bash
-pnpm test              # 全部測試（workerd + web DOM），目前 601 項
+pnpm test              # 全部測試（workerd + web DOM），目前 633 項
 pnpm lint              # 8 個 workspace 的 typecheck
 pnpm build             # 8 個 workspace
 pnpm secret:scan       # push 前必跑（PUBLIC repo）
@@ -83,7 +83,12 @@ cd D:/Mail && node scripts/docs-index.mjs
 - **已裝 pre-commit hook**（來源 `scripts/git-hooks/`，安裝 `bash scripts/git-hooks/install.sh`）：INDEX 落後或未 staged 會**擋 commit**；CI（`.github/workflows/docs-index.yml`）在 push／PR 再檢查一次。
 - **不要手改 `docs/INDEX.md`**（下次產生會被覆蓋）。
 
-## 8. 已知地雷
+## 8. 部署與專案 skill
+
+- **部署流程（唯一來源）**：`docs/41-deploy-runbook.md` — gate → commit → migration → API → Pages → 線上驗證 → 常見坑 → 回滾。
+- **Claude Code skill**：`.claude/skills/atwhomail-deploy/SKILL.md`（本機，**不進版控**：`.claude/` 已列 `.gitignore`，因本 repo 為 PUBLIC）；它只指向 `docs/41`，避免兩份內容漂移。
+
+## 9. 已知地雷
 
 - 編號 **30／33／34／35 不存在**（`D33`／`D35` 是功能代號，不是檔名）。
 - MSYS 陷阱：`git`／`node`／`rg` 對 `/d/...` 會失敗 → 用 `D:/...`；`search_files` 讀 D 槽可能失敗 → 用 `grep`。
